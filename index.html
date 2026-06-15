@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, user-scalable=no" />
+
+  <title>A-Frame VR Classroom</title>
+
+  <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+<a-scene
+  background="color: #87ceeb"
+  renderer="antialias: true; colorManagement: true"
+  vr-mode-ui="enabled: true"
+  device-orientation-permission-ui="enabled: true"
+>
+
+  <!-- ASSETS -->
+  <a-assets>
+    <a-asset-item id="chairModel" src="./assets/chair.glb"></a-asset-item>
+    <a-asset-item id="deskModel" src="./assets/desk.glb"></a-asset-item>
+
+    <img id="wallTexture" src="./assets/wall.jpg" />
+    <img id="colorFloorTexture" src="./assets/floorColor.jpg" />
+    <img id="AOFloorTexture" src="./assets/floorAO.jpg" />
+    <img id="roughnessFloorTexture" src="./assets/floorRoughness.jpg" />
+    <img id="metalnessFloorTexture" src="./assets/floorMetalness.jpg" />
+    <img id="normalFloorTexture" src="./assets/floorNormal.jpg" />
+    <img id="displacementlFloorTexture" src="./assets/floorDisplacement.jpg" />
+  </a-assets>
+
+  <!-- LIGHTS -->
+  <a-ambient-light intensity="0.35"></a-ambient-light>
+
+  <a-directional-light
+    position="-6 8 4"
+    intensity="0.9"
+    color="#ffffff">
+  </a-directional-light>
+
+  <!-- CAMERA -->
+  <a-entity id="rig" position="0 1.6 8">
+    <a-camera look-controls wasd-controls-enabled="false">
+      <a-cursor
+        fuse="true"
+        fuse-timeout="2000"
+        geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025"
+        material="color: white; shader: flat">
+      </a-cursor>
+    </a-camera>
+  </a-entity>
+
+  <!-- FLOOR -->
+  <a-plane
+    position="0 0 0"
+    rotation="-90 0 0"
+    width="14"
+    height="18"
+    material="src: #colorFloorTexture;
+      metalnessMap: #metalnessFloorTexture;
+      roughnessMap: #roughnessFloorTexture;
+      normalMap: #normalFloorTexture;
+      roughness: 1;
+     repeat: 6 8">
+  </a-plane>
+
+  <!-- CEILING -->
+  <a-plane
+    position="0 4 0"
+    rotation="90 0 0"
+    width="14"
+    height="18"
+    color="#eeeeee">
+  </a-plane>
+
+  <!-- FRONT WALL -->
+  <a-box
+    position="0 2 -9"
+    width="14"
+    height="4"
+    depth="0.2"
+    material="src: #wallTexture; repeat: 4 2">
+  </a-box>
+
+  <!-- BACK WALL -->
+  <a-box
+    position="0 2 9"
+    width="14"
+    height="4"
+    depth="0.2"
+    material="src: #wallTexture; repeat: 4 2">
+  </a-box>
+
+  <!-- LEFT WALL WITH 2 DOORS -->
+  <a-box
+    position="-7 2 -6"
+    width="0.2"
+    height="4"
+    depth="5"
+    material="src: #wallTexture; repeat: 2 2">
+  </a-box>
+
+  <a-box
+    position="-7 2 0"
+    width="0.2"
+    height="4"
+    depth="3"
+    material="src: #wallTexture; repeat: 2 2">
+  </a-box>
+
+  <a-box
+    position="-7 2 6"
+    width="0.2"
+    height="4"
+    depth="5"
+    material="src: #wallTexture; repeat: 2 2">
+  </a-box>
+
+  <!-- DOOR 1 -->
+  <a-box
+    position="-6.88 1.1 -2.7"
+    width="0.12"
+    height="2.2"
+    depth="1.4"
+    color="#5a351e">
+  </a-box>
+
+  <!-- DOOR 2 -->
+  <a-box
+    position="-6.88 1.1 2.7"
+    width="0.12"
+    height="2.2"
+    depth="1.4"
+    color="#5a351e">
+  </a-box>
+
+  <!-- DOOR HANDLES -->
+  <a-sphere
+    position="-6.78 1.1 -2.15"
+    radius="0.08"
+    color="#d4af37">
+  </a-sphere>
+
+  <a-sphere
+    position="-6.78 1.1 3.25"
+    radius="0.08"
+    color="#d4af37">
+  </a-sphere>
+
+  <!-- RIGHT WALL WITH WINDOWS -->
+  <a-box
+    position="7 0.75 0"
+    width="0.2"
+    height="1.5"
+    depth="18"
+    material="src: #wallTexture; repeat: 4 1">
+  </a-box>
+
+  <a-box
+    position="7 3.5 0"
+    width="0.2"
+    height="1"
+    depth="18"
+    material="src: #wallTexture; repeat: 4 1">
+  </a-box>
+
+  <!-- WINDOWS -->
+  <a-box
+    position="6.9 2.2 -5"
+    width="0.08"
+    height="1.8"
+    depth="3"
+    material="color: #aee9ff; opacity: 0.35; transparent: true">
+  </a-box>
+
+  <a-box
+    position="6.9 2.2 0"
+    width="0.08"
+    height="1.8"
+    depth="3"
+    material="color: #aee9ff; opacity: 0.35; transparent: true">
+  </a-box>
+
+  <a-box
+    position="6.9 2.2 5"
+    width="0.08"
+    height="1.8"
+    depth="3"
+    material="color: #aee9ff; opacity: 0.35; transparent: true">
+  </a-box>
+
+  <!-- WINDOW FRAMES -->
+  <a-box position="6.85 2.2 -5" width="0.12" height="2" depth="0.08" color="#ffffff"></a-box>
+  <a-box position="6.85 2.2 0" width="0.12" height="2" depth="0.08" color="#ffffff"></a-box>
+  <a-box position="6.85 2.2 5" width="0.12" height="2" depth="0.08" color="#ffffff"></a-box>
+
+  <!-- SUNLIGHT BEAMS -->
+  <a-plane
+    position="5.5 2.1 -5"
+    rotation="0 0 25"
+    width="0.8"
+    height="5"
+    material="color: #fff7c2; opacity: 0.25; transparent: true; side: double">
+  </a-plane>
+
+  <a-plane
+    position="5.5 2.1 0"
+    rotation="0 0 25"
+    width="0.8"
+    height="5"
+    material="color: #fff7c2; opacity: 0.25; transparent: true; side: double">
+  </a-plane>
+
+  <a-plane
+    position="5.5 2.1 5"
+    rotation="0 0 25"
+    width="0.8"
+    height="5"
+    material="color: #fff7c2; opacity: 0.25; transparent: true; side: double">
+  </a-plane>
+
+  <!-- GENERATED DESKS AND CHAIRS GO HERE -->
+  <!-- Row 1 -->
+  <a-entity gltf-model="#deskModel" position="-4 0.5 2" rotation="0 180 0" scale="0.9 0.9 0.9"></a-entity>
+  <a-gltf-model id="table" src="#deskModel" position="0 0.5 2.8" rotation="0 180 0" scale="0.9 0.9 0.9"></a-gltf-model>
+
+
+  <!-- TEACHER DESK -->
+  <a-box
+    position="0 0.55 -6.8"
+    width="4"
+    height="1.1"
+    depth="1.2"
+    color="#6b4226">
+  </a-box>
+
+  <a-box
+    position="0 1.2 -6.15"
+    width="3.8"
+    height="0.6"
+    depth="0.1"
+    color="#4a2c17">
+  </a-box>
+
+  <!-- WHITEBOARD -->
+  <a-box
+    position="0 2.3 -8.85"
+    width="6"
+    height="2"
+    depth="0.08"
+    color="#f8f8f8">
+  </a-box>
+
+  <!-- WHITEBOARD BORDER -->
+  <a-box position="0 3.35 -8.75" width="6.2" height="0.08" depth="0.08" color="#999"></a-box>
+  <a-box position="0 1.25 -8.75" width="6.2" height="0.08" depth="0.08" color="#999"></a-box>
+  <a-box position="-3.1 2.3 -8.75" width="0.08" height="2.1" depth="0.08" color="#999"></a-box>
+  <a-box position="3.1 2.3 -8.75" width="0.08" height="2.1" depth="0.08" color="#999"></a-box>
+
+  <!-- CEILING LIGHTS -->
+  <a-box
+    position="-3 3.9 -2"
+    width="2"
+    height="0.08"
+    depth="0.5"
+    material="color: #ffffff; emissive: #ffffff; emissiveIntensity: 0.6">
+  </a-box>
+
+  <a-box
+    position="3 3.9 -2"
+    width="2"
+    height="0.08"
+    depth="0.5"
+    material="color: #ffffff; emissive: #ffffff; emissiveIntensity: 0.6">
+  </a-box>
+
+  <a-box
+    position="-3 3.9 4"
+    width="2"
+    height="0.08"
+    depth="0.5"
+    material="color: #ffffff; emissive: #ffffff; emissiveIntensity: 0.6">
+  </a-box>
+
+  <a-box
+    position="3 3.9 4"
+    width="2"
+    height="0.08"
+    depth="0.5"
+    material="color: #ffffff; emissive: #ffffff; emissiveIntensity: 0.6">
+  </a-box>
+
+  <!-- SIMPLE POSTERS -->
+  <a-box
+    position="-2.5 2.4 8.85"
+    width="2"
+    height="1.2"
+    depth="0.05"
+    color="#3498db">
+  </a-box>
+
+  <a-box
+    position="2.5 2.4 8.85"
+    width="2"
+    height="1.2"
+    depth="0.05"
+    color="#e74c3c">
+  </a-box>
+
+  <!-- SIMPLE CLOCK -->
+  <a-cylinder
+    position="0 3.2 8.85"
+    rotation="90 0 0"
+    radius="0.45"
+    height="0.05"
+    color="#ffffff">
+  </a-cylinder>
+
+  <a-box
+    position="0 3.2 8.78"
+    width="0.04"
+    height="0.3"
+    depth="0.04"
+    color="#111111">
+  </a-box>
+
+  <a-box
+    position="0.12 3.2 8.78"
+    width="0.25"
+    height="0.04"
+    depth="0.04"
+    color="#111111">
+  </a-box>
+
+  <!-- GAZE TELEPORT MARKERS -->
+  <a-cylinder
+    position="0 0.05 6"
+    radius="0.5"
+    height="0.05"
+    material="color: #00ffff; opacity: 0.45; transparent: true; emissive: #00ffff"
+    smooth-teleport="target: 0 1.6 6">
+  </a-cylinder>
+
+  <a-cylinder
+    position="0 0.05 0"
+    radius="0.5"
+    height="0.05"
+    material="color: #00ffff; opacity: 0.45; transparent: true; emissive: #00ffff"
+    smooth-teleport="target: 0 1.6 0">
+  </a-cylinder>
+
+  <a-cylinder
+    position="0 0.05 -5"
+    radius="0.5"
+    height="0.05"
+    material="color: #00ffff; opacity: 0.45; transparent: true; emissive: #00ffff"
+    smooth-teleport="target: 0 1.6 -5">
+  </a-cylinder>
+
+</a-scene>
+
+<script src="script.js"></script>
+</body>
+</html>
